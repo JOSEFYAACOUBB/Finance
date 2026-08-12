@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── GeneralSans Font Family ─────────────────────────────── */
+@font-face {
+  font-family: 'GeneralSans';
+  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2'),
+       url('/fonts/GeneralSans-Regular.woff') format('woff'),
+       url('/fonts/GeneralSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GeneralSans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2'),
+       url('/fonts/GeneralSans-Medium.woff') format('woff'),
+       url('/fonts/GeneralSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GeneralSans';
+  src: url('/fonts/GeneralSans-Semibold.woff2') format('woff2'),
+       url('/fonts/GeneralSans-Semibold.woff') format('woff'),
+       url('/fonts/GeneralSans-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GeneralSans';
+  src: url('/fonts/GeneralSans-Bold.woff2') format('woff2'),
+       url('/fonts/GeneralSans-Bold.woff') format('woff'),
+       url('/fonts/GeneralSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Display / Decorative Fonts ──────────────────────────── */
+@font-face {
+  font-family: 'BarberChop';
+  src: url('/fonts/BarberChop.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KidsMagazine';
+  src: url('/fonts/KidsMagazine.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Global Base Rules ───────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    font-family: 'GeneralSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html, body {
+    font-family: 'GeneralSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    @apply m-0 antialiased;
+    background-color: #e6f2ff;
+    color: #1a3a5c;
+  }
+
+  /* Title font for headers */
+  .font-display, .font-title {
+    font-family: 'BarberChop', 'GeneralSans', sans-serif !important;
+  }
+
+  /* Body & Input elements use clean GeneralSans with natural casing */
+  input, button, select, textarea, label, span, p, a, div, table, tr, td, th, li {
+    font-family: 'GeneralSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* ── Utility Classes ─────────────────────────────────────────── */
+@layer utilities {
+  .font-barber {
+    font-family: 'BarberChop', sans-serif !important;
+  }
+  .font-kids {
+    font-family: 'KidsMagazine', sans-serif !important;
+  }
+  .font-sans-clean {
+    font-family: 'GeneralSans', sans-serif !important;
+  }
+  .bg-brand {
+    background-color: #87cefa;
+  }
+  .bg-brand-light {
+    background-color: #e6f2ff;
+  }
+  .text-brand {
+    color: #87cefa;
+  }
+  .border-brand {
+    border-color: #87cefa;
+  }
+}
+
+/* ── Components ──────────────────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply bg-[#87cefa] text-[#1a3a5c] px-4 py-2 rounded-lg hover:bg-[#5bb8f5] transition-colors duration-200 font-semibold;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors duration-200 font-semibold;
+  }
+
+  .btn-success {
+    @apply bg-emerald-500 text-white px-4 py-2 rounded-lg hover:bg-emerald-600 transition-colors duration-200 font-semibold;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 border border-[#87cefa] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#87cefa] focus:border-transparent transition duration-200 bg-white text-[#1a3a5c];
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-lg p-6;
+  }
+}
